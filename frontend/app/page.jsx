@@ -1,18 +1,19 @@
-export default function Home() {
+"use client"
+import { useEffect, useState } from "react"
+
+export default function Page() {
+  const [message, setMessage] = useState("loading...")
+
+  useEffect(() => {
+    fetch("http://localhost:8000/hello")
+      .then(res => res.json())
+      .then(data => setMessage(data.message))
+  }, [])
+
   return (
-    <div className="page-root">
-      <main className="page-card">
-        <p className="eyebrow">App Router ready</p>
-        <h1 className="page-title">Next.js Frontend shell</h1>
-        <p className="description">
-          This layout is powered by the App Router, built without TypeScript or Tailwind,
-          and styled with a small custom CSS layer.
-        </p>
-        <div className="cta-row">
-          <span className="pill">Next 16.2.2</span>
-          <span className="pill">App Router</span>
-        </div>
-      </main>
+    <div>
+      <h1>Backend says:</h1>
+      <p>{message}</p>
     </div>
-  );
+  )
 }
